@@ -11,4 +11,8 @@ form.addEventListener('submit', (event) => {
   form.querySelectorAll('input').forEach((input) => {
     showError(input, errors[input.name]);
   });
+
+  if (Object.keys(errors).length === 0) {
+    alert('Your details are valid. Account saving is not available yet.');
+  }
 });
