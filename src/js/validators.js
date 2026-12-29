@@ -17,3 +17,16 @@ export const validateLogin = ({ email, password }) => {
 
   return errors;
 };
+
+export const validateItem = ({ name, description, rate, quantity }) => {
+  const errors = {};
+
+  if (!name.trim()) errors.name = 'Enter the item name.';
+  if (!description.trim()) errors.description = 'Enter a description.';
+  if (Number(rate) <= 0) errors.rate = 'Rate must be more than 0.';
+  if (quantity === '' || !Number.isInteger(Number(quantity)) || Number(quantity) < 0) {
+    errors.quantity = 'Enter a whole number, 0 or more.';
+  }
+
+  return errors;
+};
