@@ -9,7 +9,7 @@ const initialItems = [
     category: 'Tents',
     rate: 500,
     quantity: 4,
-    image: 'assets/tent.png',
+    image: 'assets/tent.jpeg',
   },
   {
     name: 'Monobloc chair',
@@ -78,6 +78,12 @@ export const createDatabase = (databasePath) => {
       );
     }
   }
+
+  database.prepare(`
+    UPDATE items
+    SET image = 'assets/tent.jpeg'
+    WHERE name = 'Tent' AND image = 'assets/tent.png'
+  `).run();
 
   return database;
 };
