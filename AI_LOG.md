@@ -9,3 +9,4 @@
 | 5 | 1 | How to check the register form and show errors beside each field | validators.js, register.js and a red .error style | Kept | All three tests passed: empty boxes, mismatched passwords, and valid input. |
 | 6 | 1 | Help validating the login form, then asked for the complete register.js and validators.js | showError.js, login.js, and the full files including the password check | Kept | Login and register both showed red error messages when empty. |
 | 7 | 1 | Help checking the add item form, then asked for the complete validators.js | validateItem, itemForm.js, a script line for form.html and the full validators.js | Kept | Saving an empty item form showed four red error messages. |
+| 8 | 1 | Asked if a video was really needed, then chose to record audio instead | An audio element for item.html with a written transcript | Kept | The audio played on the tent page. |
