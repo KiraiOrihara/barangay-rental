@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Barangay Equipment Rental</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Barangay Equipment Rental</h1>
+    <nav>
+      <a href="index.html">Equipment</a>
+      <a href="form.html">Add item</a>
+      <a href="login.html">Log in</a>
+    </nav>
+  </header>
+
+    <main>
+    <h2>Create an account</h2>
+    <form id="register-form" novalidate>
+      <p>
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" autocomplete="name">
+      </p>
+      <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email">
+      </p>
+      <p>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password">
+      </p>
+      <p>
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password">
+      </p>
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+
+  <footer>
+    <p>Barangay Equipment Rental</p>
+  </footer>
+</body>
+</html>
