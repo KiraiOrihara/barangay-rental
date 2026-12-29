@@ -2,4 +2,7 @@
 
 | # | Activity | What we asked | What the AI gave | Kept / Changed / Rejected | Why |
 |---|----------|---------------|------------------|---------------------------|-----|
-| 1 | Setup | Help setting up our project and teaching us step by step | Commands to check Node, npm and Git, create the folder and set ES modules; a .gitignore and this log | Kept | (write your reason) |
+| 1 | Setup | Help setting up our project and teaching us step by step | Commands to check Node, npm and Git, create the folder and set ES modules; a .gitignore and this log | Kept | The version checks, first commit and first push worked. |
+| 2 | 1 | Help building the list, detail and create/edit pages | HTML code for index.html, item.html and form.html | Kept | The pages showed the content, but looked plain without CSS. |
+| 3 | 1 | Said the website looked too plain with no design | A styles.css file and a link line for each page | Kept | The design did not show at first, so we had to check the link and files. |
+| 4 | 1 | Help with the login and register pages | HTML code for login.html and register.html | Kept | Our register page first had the login form, so we replaced that section. |
