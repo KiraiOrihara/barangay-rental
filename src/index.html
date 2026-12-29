@@ -18,25 +18,47 @@
 
   <main>
     <section class="hero">
-      <h2>Rent barangay equipment</h2>
-      <p>Tents, chairs and sound systems for your events.</p>
+      <p class="hero-eyebrow">Community events, made easier</p>
+      <h2>Everything you need for a great gathering.</h2>
+      <p>Browse dependable barangay equipment and get it ready for your next event.</p>
     </section>
     <form class="filters" id="filter-form" role="search" novalidate>
-      <label class="hidden-label" for="search">Search equipment</label>
-      <input type="search" id="search" placeholder="Search equipment">
-      <label class="hidden-label" for="category">Category</label>
-      <select id="category">
+      <label class="search-field" for="search">
+        <span class="hidden-label">Search equipment</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+        <input type="search" id="search" placeholder="Search tents, chairs, sound systems">
+      </label>
+      <label class="hidden-label" for="category">Filter by category</label>
+      <select id="category" aria-label="Filter by category">
         <option>All categories</option>
         <option>Tents</option>
         <option>Chairs</option>
         <option>Sound systems</option>
       </select>
-      <button type="submit">Search</button>
-      <button type="button" id="clear">Clear</button>
+      <button type="submit">Search equipment</button>
+      <button type="button" class="button-secondary" id="clear">Clear filters</button>
     </form>
-    <p id="no-results" role="status" hidden>No equipment found</p>
+    <div class="section-heading">
+      <div>
+        <h2>Available equipment</h2>
+        <p>Choose what your event needs.</p>
+      </div>
+    </div>
+    <p id="loading-status" class="loading-state" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      Loading available equipment…
+    </p>
+    <section id="no-results" class="empty-state" role="status" hidden>
+      <span class="empty-state-icon" aria-hidden="true">⌕</span>
+      <h3>No equipment found</h3>
+      <p>Try another search or clear the filters to see all available items.</p>
+      <button type="button" class="button-secondary" id="empty-clear">Clear filters</button>
+    </section>
     <p id="load-error" class="error" role="alert" hidden></p>
-    <ul class="cards" id="item-list" aria-live="polite"></ul>
+    <ul class="cards" id="item-list" aria-live="polite" aria-busy="true"></ul>
   </main>
 
   <footer>

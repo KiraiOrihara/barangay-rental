@@ -5,6 +5,7 @@ const search = document.querySelector('#search');
 const category = document.querySelector('#category');
 const noResults = document.querySelector('#no-results');
 const loadError = document.querySelector('#load-error');
+const loadingStatus = document.querySelector('#loading-status');
 const itemList = document.querySelector('#item-list');
 let cards = [];
 
@@ -40,7 +41,8 @@ const createCard = (item) => {
 
   const quantity = document.createElement('span');
   quantity.className = 'badge';
-  quantity.textContent = `${item.quantity} available`;
+  quantity.textContent = item.quantity > 0 ? `${item.quantity} available` : 'Currently unavailable';
+  quantity.classList.toggle('badge-unavailable', item.quantity === 0);
 
   const details = document.createElement('a');
   details.className = 'button';
@@ -67,6 +69,8 @@ const applyFilters = () => {
 };
 
 const loadItems = async () => {
+  loadingStatus.hidden = false;
+  itemList.setAttribute('aria-busy', 'true');
   try {
     const response = await fetch('/api/items');
     if (!response.ok) {
@@ -81,6 +85,9 @@ const loadItems = async () => {
     if (!(error instanceof Error)) throw error;
     loadError.textContent = `${error.message} Make sure the server is running with npm start.`;
     loadError.hidden = false;
+  } finally {
+    loadingStatus.hidden = true;
+    itemList.setAttribute('aria-busy', 'false');
   }
 };
 
@@ -89,11 +96,15 @@ form.addEventListener('submit', (event) => {
   applyFilters();
 });
 
+search.addEventListener('input', applyFilters);
 category.addEventListener('change', applyFilters);
 
-document.querySelector('#clear').addEventListener('click', () => {
+const clearFilters = () => {
   form.reset();
   applyFilters();
-});
+};
+
+document.querySelector('#clear').addEventListener('click', clearFilters);
+document.querySelector('#empty-clear').addEventListener('click', clearFilters);
 
 loadItems();

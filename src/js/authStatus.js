@@ -6,10 +6,11 @@ const showSignedInUser = (user) => {
 
   const account = document.createElement('span');
   account.textContent = `Signed in as ${user.fullName}`;
-  account.className = 'account-status';
+  account.className = 'account-status profile-chip';
 
   const logoutButton = document.createElement('button');
   logoutButton.type = 'button';
+  logoutButton.className = 'logout-button';
   logoutButton.textContent = 'Log out';
   logoutButton.addEventListener('click', async () => {
     logoutButton.disabled = true;
