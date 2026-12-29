@@ -14,7 +14,7 @@ Equipment and user accounts are stored in `data/rental.db` and remain after serv
 
 ## Project documentation
 
-The course-template documentation draft is available as a fixed-layout [PDF](./docs/Project-Documentation.pdf) and an editable [Microsoft Word document](./docs/Project-Documentation.docx). The team must review and personalize it, complete the 4–5-member roster and GitHub usernames, record actual individual contributions, complete peer evaluations, and sign/date the certification before submitting.
+The course-template documentation draft is available as a fixed-layout [PDF](./docs/Barangay%20Equipment%20Rental.pdf) and an editable [Microsoft Word document](./docs/Barangay%20Equipment%20Rental.docx). The team must review and personalize it, complete the 4–5-member roster and GitHub usernames, record actual individual contributions, complete peer evaluations, and sign/date the certification before submitting.
 
 ## Equipment API
 
