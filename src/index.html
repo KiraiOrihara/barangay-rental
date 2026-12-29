@@ -35,38 +35,8 @@
       <button type="button" id="clear">Clear</button>
     </form>
     <p id="no-results" role="status" hidden>No equipment found</p>
-    <ul class="cards">
-      <li data-category="Tents">
-        <article>
-          <img class="photo" src="assets/tent.png" alt="Tent set up for an outdoor event">
-          <h3><a href="item.html">Tent</a></h3>
-          <p>Good for outdoor events.</p>
-          <p class="price">₱500.00 per day</p>
-          <span class="badge">4 available</span>
-          <a class="button" href="item.html">View details</a>
-        </article>
-      </li>
-      <li data-category="Chairs">
-        <article>
-          <div class="photo placeholder">Photo coming soon</div>
-          <h3><a href="item.html">Monobloc chair</a></h3>
-          <p>Plastic chair for gatherings.</p>
-          <p class="price">₱10.00 per day</p>
-          <span class="badge">100 available</span>
-          <a class="button" href="item.html">View details</a>
-        </article>
-      </li>
-      <li data-category="Sound systems">
-        <article>
-          <div class="photo placeholder">Photo coming soon</div>
-          <h3><a href="item.html">Sound system</a></h3>
-          <p>Speakers and a microphone.</p>
-          <p class="price">₱800.00 per day</p>
-          <span class="badge">2 available</span>
-          <a class="button" href="item.html">View details</a>
-        </article>
-      </li>
-    </ul>
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <ul class="cards" id="item-list" aria-live="polite"></ul>
   </main>
 
   <footer>

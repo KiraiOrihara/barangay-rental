@@ -18,12 +18,13 @@ export const validateLogin = ({ email, password }) => {
   return errors;
 };
 
-export const validateItem = ({ name, description, rate, quantity }) => {
+export const validateItem = ({ name, description, category, rate, quantity }) => {
   const errors = {};
   const numericRate = Number(rate);
 
   if (!name.trim()) errors.name = 'Enter the item name.';
   if (!description.trim()) errors.description = 'Enter a description.';
+  if (!category) errors.category = 'Choose a category.';
   if (!Number.isFinite(numericRate) || numericRate <= 0) {
     errors.rate = 'Rate must be more than 0.';
   }
