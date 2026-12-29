@@ -12,6 +12,10 @@ Open <http://localhost:3000>. The equipment list and Add item form use the REST 
 
 Equipment and user accounts are stored in `data/rental.db` and remain after server restarts. The database is created and seeded with sample equipment on the first start. Node.js 22.13 or newer is required for the built-in SQLite module.
 
+## Project documentation
+
+The course-template documentation draft is in [`docs/Project-Documentation.pdf`](./docs/Project-Documentation.pdf). The team must review and personalize it, complete the 4–5-member roster and GitHub usernames, record actual individual contributions, complete peer evaluations, and sign/date the certification before submitting.
+
 ## Equipment API
 
 All routes use JSON:
