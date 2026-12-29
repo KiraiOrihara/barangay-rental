@@ -24,7 +24,7 @@ const createCard = (item) => {
 
   const heading = document.createElement('h3');
   const name = document.createElement('a');
-  name.href = 'item.html';
+  name.href = `item.html?id=${encodeURIComponent(item.id)}`;
   name.textContent = item.name;
   heading.append(name);
 
@@ -44,7 +44,7 @@ const createCard = (item) => {
 
   const details = document.createElement('a');
   details.className = 'button';
-  details.href = 'item.html';
+  details.href = name.href;
   details.textContent = 'View details';
 
   article.append(image, heading, description, price, quantity, details);

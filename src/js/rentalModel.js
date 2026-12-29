@@ -5,7 +5,7 @@ export const calculateRentalFee = ({ rate, quantity, days, available }) => {
     throw new Error('Available quantity must be a whole number, 0 or more.');
   }
   if (quantity > available) {
-    throw new Error(`Only ${available} tents are available.`);
+    throw new Error(`Only ${available} units are available.`);
   }
 
   return computeRentalFee(rate, quantity, days);

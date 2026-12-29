@@ -33,11 +33,21 @@ test('accounts authenticate and protect equipment changes', async () => {
   assert.equal(listResponse.status, 200);
   const listedItems = await listResponse.json();
   assert.equal(listedItems.length, 3);
-  assert.equal(listedItems[0].image, 'assets/tent.jpeg');
-
-  const tentImageResponse = await fetch(`${baseUrl}/assets/tent.jpeg`);
-  assert.equal(tentImageResponse.status, 200);
-  assert.match(tentImageResponse.headers.get('content-type'), /image\/jpeg/);
+  assert.deepEqual(
+    listedItems.map(({ image }) => image),
+    ['assets/tent.jpeg', 'assets/chair.jpeg', 'assets/sound.jpeg'],
+  );
+  for (const asset of [
+    'tent.jpeg',
+    'tent.mp3',
+    'chair.jpeg',
+    'chair.mp3',
+    'sound.jpeg',
+    'sound.mp3',
+  ]) {
+    const assetResponse = await fetch(`${baseUrl}/assets/${asset}`);
+    assert.equal(assetResponse.status, 200, `${asset} should be served`);
+  }
 
   const unauthenticatedCreate = await fetch(`${baseUrl}/api/items`, {
     method: 'POST',
@@ -178,6 +188,9 @@ test('equipment records persist across SQLite connections', () => {
     firstConnection.prepare(`
       UPDATE items SET image = ? WHERE name = ?
     `).run('assets/tent.png', 'Tent');
+    firstConnection.prepare(`
+      UPDATE items SET image = '' WHERE name IN (?, ?)
+    `).run('Monobloc chair', 'Sound system');
     firstConnection.close();
 
     const secondConnection = createDatabase(databasePath);
@@ -192,6 +205,16 @@ test('equipment records persist across SQLite connections', () => {
     assert.equal(
       secondConnection.prepare('SELECT image FROM items WHERE name = ?').get('Tent').image,
       'assets/tent.jpeg',
+    );
+    assert.equal(
+      secondConnection.prepare('SELECT image FROM items WHERE name = ?')
+        .get('Monobloc chair').image,
+      'assets/chair.jpeg',
+    );
+    assert.equal(
+      secondConnection.prepare('SELECT image FROM items WHERE name = ?')
+        .get('Sound system').image,
+      'assets/sound.jpeg',
     );
     secondConnection.close();
   } finally {

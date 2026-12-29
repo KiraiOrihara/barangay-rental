@@ -6,6 +6,7 @@
   --space: 1rem;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; font-family: system-ui, Arial, sans-serif; background: var(--light); color: #1f2a24; line-height: 1.6; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); padding: 0.75rem var(--space); background: var(--dark); color: white; }

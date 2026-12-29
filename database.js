@@ -17,7 +17,7 @@ const initialItems = [
     category: 'Chairs',
     rate: 10,
     quantity: 100,
-    image: '',
+    image: 'assets/chair.jpeg',
   },
   {
     name: 'Sound system',
@@ -25,7 +25,7 @@ const initialItems = [
     category: 'Sound systems',
     rate: 800,
     quantity: 2,
-    image: '',
+    image: 'assets/sound.jpeg',
   },
 ];
 
@@ -79,11 +79,13 @@ export const createDatabase = (databasePath) => {
     }
   }
 
-  database.prepare(`
-    UPDATE items
-    SET image = 'assets/tent.jpeg'
-    WHERE name = 'Tent' AND image = 'assets/tent.png'
-  `).run();
+  const updateImage = database.prepare(`
+    UPDATE items SET image = ? WHERE name = ? AND image = ?
+  `);
+  updateImage.run('assets/tent.jpeg', 'Tent', 'assets/tent.png');
+  updateImage.run('assets/tent.jpeg', 'Tent', '');
+  updateImage.run('assets/chair.jpeg', 'Monobloc chair', '');
+  updateImage.run('assets/sound.jpeg', 'Sound system', '');
 
   return database;
 };

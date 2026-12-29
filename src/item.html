@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tent - Barangay Equipment Rental</title>
-   <link rel="stylesheet" href="styles.css">
-  
+  <title>Equipment - Barangay Equipment Rental</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
@@ -18,34 +17,35 @@
   </header>
 
   <main>
-    <article class="item">
+    <p id="item-error" class="error" role="alert" hidden></p>
+    <article class="item" id="item-details" hidden>
       <figure>
-        <img src="assets/tent.jpeg" alt="Blue 3 by 6 metre event canopy with a metal frame">
-        <figcaption>3 m x 6 m barangay event tent</figcaption>
+        <img id="item-image" src="" alt="">
+        <figcaption id="item-caption"></figcaption>
       </figure>
       <div>
-        <h2>Tent</h2>
-        <p class="price">₱500.00 per day</p>
-        <p><span class="badge">4 available</span></p>
-        <form id="rental-form" data-rate="500" data-available="4" novalidate>
+        <h2 id="item-name"></h2>
+        <p class="price" id="item-price"></p>
+        <p><span class="badge" id="item-quantity"></span></p>
+        <form id="rental-form" data-rate="" data-available="" novalidate>
           <p>
             <label for="quantity">Quantity</label>
-            <input type="number" id="quantity" name="quantity" min="1" max="4" step="1" value="1" required>
+            <input type="number" id="quantity" name="quantity" min="1" step="1" value="1" required>
           </p>
           <p>
             <label for="days">Rental days</label>
             <input type="number" id="days" name="days" min="1" step="1" value="1" required>
           </p>
-          <button type="submit">Calculate estimate</button>
+          <button type="submit" disabled>Calculate estimate</button>
           <p id="rental-result" role="status" aria-live="polite">Enter the quantity and rental days to see an estimate.</p>
         </form>
       </div>
       <div class="below">
-        <audio controls src="assets/tent.mp3"></audio>
-        <p>Transcript: This is our barangay tent. It is good for outdoor events.</p>
+        <audio id="item-audio" controls preload="none" hidden></audio>
+        <p id="item-transcript" hidden></p>
         <dl>
           <dt>Description</dt>
-          <dd>Good for outdoor events.</dd>
+          <dd id="item-description"></dd>
         </dl>
       </div>
     </article>
@@ -56,6 +56,7 @@
     <p>Barangay Equipment Rental</p>
   </footer>
   <script type="module" src="js/rentalController.js"></script>
+  <script type="module" src="js/item.js"></script>
   <script type="module" src="js/authStatus.js"></script>
 </body>
 </html>
