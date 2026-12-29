@@ -14,6 +14,8 @@ nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 nav a { color: white; text-decoration: none; padding: 0.3rem 0.8rem; border-radius: 8px; }
 nav a:hover { background: var(--green); }
 nav a[aria-current] { background: var(--accent); color: var(--dark); }
+nav .account-status { color: white; align-self: center; padding: 0.3rem 0.5rem; }
+nav button { width: auto; padding: 0.3rem 0.8rem; }
 
 main { max-width: 960px; margin: 0 auto; padding: calc(var(--space) * 1.5) var(--space); }
 a { color: var(--green); }

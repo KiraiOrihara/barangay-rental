@@ -32,7 +32,17 @@ form.addEventListener('submit', async (event) => {
     const payload = await response.json();
 
     if (!response.ok) {
-      result.textContent = payload.error ?? Object.values(payload.errors ?? {}).join(' ');
+      result.replaceChildren();
+      result.append(document.createTextNode(
+        payload.error ?? Object.values(payload.errors ?? {}).join(' '),
+      ));
+      if (response.status === 401) {
+        result.append(document.createTextNode(' '));
+        const loginLink = document.createElement('a');
+        loginLink.href = 'login.html';
+        loginLink.textContent = 'Log in';
+        result.append(loginLink);
+      }
       return;
     }
 
