@@ -27,7 +27,18 @@
         <h2>Tent</h2>
         <p class="price">₱500.00 per day</p>
         <p><span class="badge">4 available</span></p>
-        <button type="button">Rent</button>
+        <form id="rental-form" data-rate="500" data-available="4" novalidate>
+          <p>
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="1" max="4" step="1" value="1" required>
+          </p>
+          <p>
+            <label for="days">Rental days</label>
+            <input type="number" id="days" name="days" min="1" step="1" value="1" required>
+          </p>
+          <button type="submit">Calculate estimate</button>
+          <p id="rental-result" role="status" aria-live="polite">Enter the quantity and rental days to see an estimate.</p>
+        </form>
       </div>
       <div class="below">
         <audio controls src="assets/tent.mp3"></audio>
@@ -44,5 +55,6 @@
   <footer>
     <p>Barangay Equipment Rental</p>
   </footer>
+  <script type="module" src="js/rentalController.js"></script>
 </body>
 </html>
