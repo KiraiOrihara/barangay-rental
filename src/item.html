@@ -11,29 +11,32 @@
   <header>
     <h1>Barangay Equipment Rental</h1>
     <nav>
-      <a href="index.html">Equipment</a>
+      <a href="index.html" aria-current="true">Equipment</a>
       <a href="form.html">Add item</a>
       <a href="login.html">Log in</a>
     </nav>
   </header>
 
   <main>
-    <article>
-      <h2>Tent</h2>
+    <article class="item">
       <figure>
-        <img src="assets/tent.png" alt="Tent set up for an outdoor event" width="400">
+        <img src="assets/tent.png" alt="Tent set up for an outdoor event">
         <figcaption>Barangay event tent</figcaption>
+      </figure>
+      <div>
+        <h2>Tent</h2>
+        <p class="price">₱500.00 per day</p>
+        <p><span class="badge">4 available</span></p>
+        <button type="button">Rent</button>
+      </div>
+      <div class="below">
         <audio controls src="assets/tent.mp3"></audio>
         <p>Transcript: This is our barangay tent. It is good for outdoor events.</p>
-      </figure>
-      <dl>
-        <dt>Description</dt>
-        <dd>Good for outdoor events.</dd>
-        <dt>Rate per day</dt>
-        <dd>₱500.00</dd>
-        <dt>Quantity available</dt>
-        <dd>4</dd>
-      </dl>
+        <dl>
+          <dt>Description</dt>
+          <dd>Good for outdoor events.</dd>
+        </dl>
+      </div>
     </article>
     <p><a href="index.html">Back to equipment list</a></p>
   </main>
