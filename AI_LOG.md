@@ -6,3 +6,4 @@
 | 2 | 1 | Help building the list, detail and create/edit pages | HTML code for index.html, item.html and form.html | Kept | The pages showed the content, but looked plain without CSS. |
 | 3 | 1 | Said the website looked too plain with no design | A styles.css file and a link line for each page | Kept | The design did not show at first, so we had to check the link and files. |
 | 4 | 1 | Help with the login and register pages | HTML code for login.html and register.html | Kept | Our register page first had the login form, so we replaced that section. |
+| 5 | 1 | How to check the register form and show errors beside each field | validators.js, register.js and a red .error style | Kept | All three tests passed: empty boxes, mismatched passwords, and valid input. |
