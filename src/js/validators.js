@@ -8,3 +8,12 @@ export const validateRegister = ({ fullName, email, password, confirmPassword })
 
   return errors;
 };
+
+export const validateLogin = ({ email, password }) => {
+  const errors = {};
+
+  if (!email.includes('@')) errors.email = 'Enter a valid email.';
+  if (!password) errors.password = 'Enter your password.';
+
+  return errors;
+};

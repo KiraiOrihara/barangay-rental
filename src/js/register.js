@@ -1,16 +1,7 @@
 import { validateRegister } from './validators.js';
+import { showError } from './showError.js';
 
 const form = document.querySelector('#register-form');
-
-const showError = (input, message = '') => {
-  let note = input.parentElement.querySelector('.error');
-  if (!note) {
-    note = document.createElement('small');
-    note.className = 'error';
-    input.after(note);
-  }
-  note.textContent = message;
-};
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
